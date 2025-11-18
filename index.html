@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ง้อแฟน | My Apology ❤️</title>
+    <style>
+        /* CSS สำหรับดีไซน์น่ารัก */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* สีชมพูอ่อนน่ารัก */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden; /* ซ่อนหัวใจที่ลอยออกไป */
+        }
+
+        .apology-box {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4); /* เงาสีชมพู */
+            animation: bounceIn 1s ease-out;
+            max-width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff69b4; /* สีชมพูฮอต */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+        }
+
+        button:hover {
+            background-color: #ff1493; /* สีเข้มขึ้นเมื่อชี้ */
+            transform: scale(1.05);
+        }
+
+        #no-button {
+            background-color: #ffd1dc; /* สีชมพูอ่อนสำหรับปุ่ม 'ไม่' */
+            color: #ff69b4;
+        }
+
+        /* เอฟเฟกต์หัวใจลอย */
+        .heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff69b4;
+            transform: rotate(-45deg);
+            z-index: 5;
+            pointer-events: none; /* เพื่อไม่ให้รบกวนการคลิก */
+            animation: floatUp 5s ease-out infinite;
+            opacity: 0;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -12.5px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 12.5px;
+            top: 0;
+        }
+
+        /* คีย์เฟรมสำหรับแอนิเมชัน */
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(-500px) rotate(-45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="apology-box" id="apologyBox">
+        <h1>🥺 **ที่รักครับ/ค่ะ** 🥺</h1>
+        <p>ผม/หนูรู้ว่าผม/หนูทำผิดไป</p>
+        <p>ผม/หนูขอโทษจากใจจริงเลยนะครับ/คะ</p>
+        <p>**ยกโทษให้คนโง่คนนี้ได้ไหมครับ/คะ?**</p>
+
+        <div class="buttons">
+            <button id="yes-button">✅ **ยกโทษให้!** (กดตรงนี้)</button>
+            <button id="no-button">❌ ไม่ยกโทษให้</button>
+        </div>
+    </div>
+
+    <script>
+        const yesButton = document.getElementById('yes-button');
+        const noButton = document.getElementById('no-button');
+        const apologyBox = document.getElementById('apologyBox');
+
+        // ฟังก์ชันสร้างหัวใจลอย
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            // สุ่มตำแหน่งเริ่มต้นใกล้ๆ กับจุดคลิก/เมาส์
+            heart.style.left = `${x + (Math.random() * 50 - 25)}px`;
+            heart.style.top = `${y + (Math.random() * 50 - 25)}px`;
+            // สุ่มระยะเวลาและความหน่วงเพื่อให้ดูเป็นธรรมชาติ
+            heart.style.animationDuration = `${3 + Math.random() * 2}s`;
+            heart.style.animationDelay = `${Math.random() * 0.5}s`;
+            document.body.appendChild(heart);
+
+            // ลบหัวใจออกเมื่อแอนิเมชันจบ
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // 1. ปุ่ม "ไม่ยกโทษให้" (ทำให้หนีไม่ได้)
+        noButton.addEventListener('mouseover', () => {
+            // เมื่อเมาส์เข้าใกล้ ปุ่มจะขยับไปตำแหน่งสุ่ม
+            const newX = Math.random() * (window.innerWidth * 0.7 - 200) + 100;
+            const newY = Math.random() * (window.innerHeight * 0.7 - 100) + 50;
+
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${newX}px`;
+            noButton.style.top = `${newY}px`;
+        });
+
+        noButton.addEventListener('click', () => {
+            alert("อ้อนอีกครั้งนะ! ต้องกด 'ยกโทษให้' เท่านั้นถึงจะยอม 🥺");
+            // เรียก mouseover เพื่อให้ปุ่มขยับอีกครั้ง
+            noButton.dispatchEvent(new Event('mouseover'));
+        });
+
+
+        // 2. ปุ่ม "ยกโทษให้!" (ผลลัพธ์ที่ต้องการ)
+        yesButton.addEventListener('click', () => {
+            // เปลี่ยนข้อความหลัก
+            apologyBox.innerHTML = `
+                <h1>🎉 **เย้! ขอบคุณนะครับ/คะ!** 🎉</h1>
+                <p>ดีใจที่สุดเลยครับ/ค่ะ! ❤️</p>
+                <p>จะไปพาไปกินของอร่อย/ซื้อของขวัญให้นะครับ/คะ!</p>
+                <p>***Love You So Much!***</p>
+            `;
+            // ลบเงาและเพิ่มแอนิเมชันการสั่นเบาๆ
+            apologyBox.style.boxShadow = 'none';
+            apologyBox.style.animation = 'shake 0.8s ease-in-out infinite alternate';
+
+            // สร้างหัวใจลอยออกมาจากตรงกลางจอ
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 50; i++) {
+                createHeart(centerX, centerY);
+            }
+        });
+
+        // คีย์เฟรมสำหรับแอนิเมชันการสั่น (ใช้หลังกดปุ่ม YES)
+        const styleSheet = document.createElement("style");
+        styleSheet.type = "text/css";
+        styleSheet.innerText = `
+            @keyframes shake {
+                0% { transform: translate(1px, 1px) rotate(0deg); }
+                25% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+                50% { transform: translate(1px, -3px) rotate(0.5deg); }
+                75% { transform: translate(-3px, 1px) rotate(-0.5deg); }
+                100% { transform: translate(3px, 1px) rotate(0deg); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
